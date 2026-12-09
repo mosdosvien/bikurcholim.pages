@@ -112,7 +112,7 @@ textarea{min-height:96px;resize:vertical}
 <div class="foot"><span class="he">תזכו למצוות</span><br>Viener Bikur Cholim · Cong. Adas Yereim Inc. · 27 Lee Ave., Brooklyn, NY</div>
 </main>
 <script>
-const CFG={"label": "Strohli", "sheet": "https://script.google.com/macros/s/AKfycbx6KOdi4vO9xOH1YXQTIKTufasZ0qfhuSMWBxYfxxYY-Y6ZUs5J4pq9vz7enE5q04xB/exec", "pay": "https://secure.cardknox.com/vienerbikurcholim"};
+const CFG={"label": "Strohli", "honor": "Strohli family · לע\"נ Mrs. Miriam Strohli ע\"ה", "sheet": "https://script.google.com/macros/s/AKfycbx6KOdi4vO9xOH1YXQTIKTufasZ0qfhuSMWBxYfxxYY-Y6ZUs5J4pq9vz7enE5q04xB/exec", "pay": "https://secure.cardknox.com/vienerbikurcholim"};
 let amount=0,tier='';
 const $=s=>document.querySelector(s);
 const fmt=n=>'$'+Number(n).toLocaleString('en-US');
@@ -126,7 +126,7 @@ async function go(e){e.preventDefault();$('#err').textContent='';
  if(!d.name||!d.address){$('#err').textContent='Please fill in your name and address.';return}
  const b=$('#btn');b.disabled=true;b.textContent='One moment…';
  if(CFG.sheet){try{await Promise.race([fetch(CFG.sheet,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),keepalive:true}),new Promise(r=>setTimeout(r,3500))])}catch(_){}}
- const p=new URLSearchParams();p.set('xAmount',amount.toFixed(2));p.set('xName',d.name);p.set('xBillStreet',d.address);p.set('xBillCity',d.city);p.set('xBillState',d.state);p.set('xBillZip',d.zip);p.set('xBillPhone',d.phone);p.set('xEmail',d.email);p.set('xDescription',CFG.label+' page – '+(tier||'Gift'));p.set('xCustom01',CFG.label);
+ const p=new URLSearchParams();p.set('xAmount',amount.toFixed(2));p.set('xName',d.name);p.set('xBillStreet',d.address);p.set('xBillCity',d.city);p.set('xBillState',d.state);p.set('xBillZip',d.zip);p.set('xBillPhone',d.phone);p.set('xEmail',d.email);p.set('xDescription',CFG.label+' page – '+(tier||'Gift'));p.set('xCustom01',CFG.honor);
  location.href=CFG.pay+'?'+p.toString();}
 </script>
 </body></html>
