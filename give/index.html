@@ -98,7 +98,11 @@ textarea{min-height:96px;resize:vertical}
 .prices b{color:#E6D3A3;font-family:'Cormorant Garamond',serif;font-size:19px}
 .free{text-align:center;background:#F3EBD6;border:1px solid var(--gold);color:var(--navy);font-weight:600;font-size:14px;padding:8px 10px;margin:10px 0 4px}
 .prizes{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
-@media(min-width:620px){.prizes{grid-template-columns:1fr 1fr}}
+@media(min-width:620px){.prizes{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.wrap{max-width:820px}
+.free,.cart,.other,.closed,.gifts,.about{max-width:none}
+.prize,.pk{min-width:0}
+.pk .p{white-space:normal;text-align:center}
 .prize{background:var(--paper);border:1px solid var(--line);position:relative;display:flex;flex-direction:column}
 .prize .tag{display:none;position:absolute;top:8px;right:8px;background:var(--navy);color:#fff;font-size:12.5px;font-weight:600;padding:4px 9px;border-radius:12px;box-shadow:0 0 0 1.5px var(--gold)}
 .prize.on .tag{display:block}
