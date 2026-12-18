@@ -132,8 +132,19 @@ textarea{min-height:96px;resize:vertical}
 .gifts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .gift{appearance:none;border:1px solid var(--line);background:var(--paper);border-radius:4px;padding:14px 4px;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:24px;color:var(--navy);cursor:pointer;position:relative}
 .gift.sel{border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold2)}
-.gift small{display:block;font-family:'Frank Ruhl Libre',serif;font-size:13px;color:var(--gold2);font-weight:700}
+.gift small{display:block;margin-top:2px;font-family:'Frank Ruhl Libre',serif;font-size:15px;color:var(--gold2);font-weight:700}
 .closed{text-align:center;background:var(--paper);border:1px solid var(--line);padding:14px;margin:12px 0;color:var(--navy);font-weight:600}
+.bank{background:var(--navy);color:#fff;padding:14px 12px 12px;margin:14px 0 6px;position:relative;box-shadow:0 3px 12px rgba(20,33,61,.15)}
+.bank:before{content:"";position:absolute;inset:5px;border:.6px solid var(--gold);pointer-events:none}
+.bk-h{text-align:center;font-size:15.5px;margin-bottom:10px;color:#F3EBD6}.bk-h b{color:var(--gold)}
+.bk-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+@media(max-width:480px){.bk-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bk{background:#fff;color:var(--navy);border-radius:3px;padding:8px 4px 10px;display:flex;flex-direction:column;align-items:center;position:relative;z-index:1}
+.bk .bp{font-weight:600;font-size:14px;text-align:center;line-height:1.2}.bk .bp b{display:block;font-family:'Cormorant Garamond',serif;font-size:24px}
+.bk-left{text-align:center;margin-top:12px;font-size:16px;font-weight:600;color:#F3EBD6;position:relative;z-index:1}
+.bk-left b{color:var(--gold);font-size:20px}
+.bk-h2{text-align:center;color:var(--navy);font-size:15px;margin:14px 0 2px}.bk-h2 b{color:var(--gold2)}
+.step .plus.dim{opacity:.35}
 .bar{position:sticky;bottom:0;z-index:5;background:var(--navy);color:#fff;margin:0 -16px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 -2px 10px rgba(0,0,0,.15)}
 .bar .tot{font-size:13px;color:#E6D3A3;line-height:1.2}
 .bar .tot b{display:block;font-family:'Cormorant Garamond',serif;font-size:26px;color:#fff}
@@ -156,9 +167,13 @@ textarea{min-height:96px;resize:vertical}
 <div class="c">מיר שיקן פינאנציעלע הילף צו איינוואוינער פון<br><b>וויליאמסבורג <span class="gd">•</span> בארא פארק <span class="gd">•</span> סקווירא<br>קרית יואל <span class="gd">•</span> מאנסי <span class="gd">•</span> לעיקוואד</b><br>און נאך, פון אלע קרייזן</div></div>
 <p class="lead">Choose your raffles for our beautiful prizes, or give a gift to help families going through illness.</p>
 <h2>Raffles</h2>
-<div class="prices"><span>1 for <b>$25</b></span><span>3 for <b>$50</b></span><span>7 for <b>$100</b></span></div>
-<div class="free" id="free" hidden>Buy your raffles until Thursday, Dec. 31 and receive 1 free raffle!</div>
-<p class="hint rh" style="margin-top:8px">Tap <b>+</b> on any prizes you like. The price is figured on <b>all your raffles together</b>: for example, one raffle on 3 different prizes = 3 for $50.</p>
+<div class="free">Raffles can be bought here until <b>10 p.m. Sunday night, January 3</b></div>
+<div class="bank" id="bank">
+<div class="bk-h"><b>Step 1</b> · How many raffles would you like?</div>
+<div class="bk-row"><div class="bk"><div class="bp">1 raffle<b>$25</b></div><div class="step"><button type="button" aria-label="Remove a 1-raffle package" onclick="pk(0,-1)" id="bm0" disabled>−</button><span class="q" id="bq0">0</span><button type="button" class="plus" aria-label="Add a 1-raffle package" onclick="pk(0,1)">+</button></div></div><div class="bk"><div class="bp">3 raffles<b>$50</b></div><div class="step"><button type="button" aria-label="Remove a 3-raffle package" onclick="pk(1,-1)" id="bm1" disabled>−</button><span class="q" id="bq1">0</span><button type="button" class="plus" aria-label="Add a 3-raffle package" onclick="pk(1,1)">+</button></div></div><div class="bk"><div class="bp">7 raffles<b>$100</b></div><div class="step"><button type="button" aria-label="Remove a 7-raffle package" onclick="pk(2,-1)" id="bm2" disabled>−</button><span class="q" id="bq2">0</span><button type="button" class="plus" aria-label="Add a 7-raffle package" onclick="pk(2,1)">+</button></div></div><div class="bk"><div class="bp">14 raffles<b>$200</b></div><div class="step"><button type="button" aria-label="Remove a 14-raffle package" onclick="pk(3,-1)" id="bm3" disabled>−</button><span class="q" id="bq3">0</span><button type="button" class="plus" aria-label="Add a 14-raffle package" onclick="pk(3,1)">+</button></div></div></div>
+<div class="bk-left" id="left">Choose a package above to start</div>
+</div>
+<div class="bk-h2" id="step2"><b>Step 2</b> · Tap <b>+</b> on the prizes to place your raffles</div>
 <div class="closed" id="closed" hidden>Raffle sales have closed. Thank you! You can still give a gift below.</div>
 <div class="prizes" id="prizes">
 <div class="prize" id="pz1"><img src="../assets/prize1.jpg" alt="Shabbos Getaway" loading="lazy"><span class="num">1</span><span class="tag" id="tag1"></span><div class="body"><div class="t">Shabbos Getaway</div><div class="l">Luxury villa in Royal Grove, Jackson NJ</div><div class="l">Shabbos meals for up to 10</div><div class="l"><span class="he" dir="rtl">לע"נ מרת מרים בת ר' שלמה ע"ה</span></div><div class="ct">Courtesy of YF Event Planning</div></div><div class="packs"><div class="pk one"><div class="p">Raffles on this prize</div><div class="step"><button type="button" aria-label="Remove a raffle on prize 1" onclick="chg(1,-1)" id="m1" disabled>−</button><span class="q" id="q1">0</span><button type="button" class="plus" aria-label="Add a raffle on prize 1" onclick="chg(1,1)">+</button></div></div></div></div>
@@ -172,10 +187,9 @@ textarea{min-height:96px;resize:vertical}
 <div class="prize" id="pz9"><img src="../assets/prize9.jpg" alt="Toy Package" loading="lazy"><span class="num">9</span><span class="tag" id="tag9"></span><div class="body"><div class="t">Toy Package</div><div class="l">Playmobil set</div><div class="l">+ 6 Tickets to Hoopla</div><div class="ct">Courtesy of Toys 4 U &amp; Hoopla</div></div><div class="packs"><div class="pk one"><div class="p">Raffles on this prize</div><div class="step"><button type="button" aria-label="Remove a raffle on prize 9" onclick="chg(9,-1)" id="m9" disabled>−</button><span class="q" id="q9">0</span><button type="button" class="plus" aria-label="Add a raffle on prize 9" onclick="chg(9,1)">+</button></div></div></div></div>
 <div class="prize" id="pz10"><img src="../assets/prize10.jpg" alt="Brunch for 6" loading="lazy"><span class="num">10</span><span class="tag" id="tag10"></span><div class="body"><div class="t">Brunch for 6</div><div class="l">+ 500 Prints Gift Card</div><div class="ct">Courtesy of Williamsburg Bagel &amp; Sunrise Photo</div></div><div class="packs"><div class="pk one"><div class="p">Raffles on this prize</div><div class="step"><button type="button" aria-label="Remove a raffle on prize 10" onclick="chg(10,-1)" id="m10" disabled>−</button><span class="q" id="q10">0</span><button type="button" class="plus" aria-label="Add a raffle on prize 10" onclick="chg(10,1)">+</button></div></div></div></div>
 </div>
-<div class="deal" id="deal" hidden></div>
 <p class="fn">Raffles can be bought here until <b>10 p.m. Sunday night, January 3 ’27</b>.</p>
 <h2>Add a gift</h2><p class="hint">Optional · tap an amount</p>
-<div class="gifts"><button type="button" class="gift" data-amt="180" onclick="gift(this)">$180<small>חי</small></button><button type="button" class="gift" data-amt="250" onclick="gift(this)">$250</button><button type="button" class="gift" data-amt="360" onclick="gift(this)">$360</button><button type="button" class="gift" data-amt="500" onclick="gift(this)">$500</button><button type="button" class="gift" data-amt="1000" onclick="gift(this)">$1,000</button><button type="button" class="gift" data-amt="1800" onclick="gift(this)">$1,800</button></div>
+<div class="gifts"><button type="button" class="gift" data-amt="180" onclick="gift(this)">$180<small dir="rtl">י׳ פעמים חי</small></button><button type="button" class="gift" data-amt="250" onclick="gift(this)">$250<small dir="rtl">תומך</small></button><button type="button" class="gift" data-amt="360" onclick="gift(this)">$360<small dir="rtl">כ׳ פעמים חי</small></button><button type="button" class="gift" data-amt="500" onclick="gift(this)">$500<small dir="rtl">מחזיק</small></button><button type="button" class="gift" data-amt="1000" onclick="gift(this)">$1,000<small dir="rtl">שותף</small></button><button type="button" class="gift" data-amt="1800" onclick="gift(this)">$1,800<small dir="rtl">ק׳ פעמים חי</small></button></div>
 <div class="other" style="margin-top:8px"><label for="other">Other amount</label><input id="other" inputmode="decimal" placeholder="$" oninput="other()"></div>
 <form onsubmit="go(event)" novalidate>
 <h2 id="details">Your order</h2>
@@ -186,35 +200,37 @@ textarea{min-height:96px;resize:vertical}
 <div class="bar"><div class="tot"><b id="tot">$0</b><span id="totsub"></span><span id="err" class="berr" role="alert"></span></div><button type="button" id="btn" onclick="go(event)">Continue to payment →</button></div>
 </main>
 <script>
-const C={"sheet": "https://script.google.com/macros/s/AKfycbx6KOdi4vO9xOH1YXQTIKTufasZ0qfhuSMWBxYfxxYY-Y6ZUs5J4pq9vz7enE5q04xB/exec", "pay": "https://secure.cardknox.com/vienerbikurcholim", "packs": [[1, 25], [3, 50], [7, 100]], "names": ["Shabbos Getaway", "MCX Fashion $1,000 Gift Card", "Canon G7X Camera", "$1,000 Cash Prize", "Two-Seater Couch", "Bugaboo Butterfly Carriage", "Kitchen Package", "Elegant Linen Set", "Toy Package", "Brunch for 6"]};const Q={};let don=0;const $=s=>document.querySelector(s);const fmt=n=>'$'+Number(n).toLocaleString('en-US');
-const cost=[0],plan=[[]];for(let n=1;n<=400;n++){let best=null,bp=null;for(const [k,p] of C.packs){if(n>=k){const c=cost[n-k]+p;if(best===null||c<best){best=c;bp=plan[n-k].concat([[k,p]])}}}cost[n]=best;plan[n]=bp}
-function tickets(){let s=0;for(const i in Q)s+=Q[i];return s}
-function rafflePrice(){return cost[tickets()]||0}
-function planText(n){const m={};for(const [k,p] of plan[n]){const key=k+' for $'+p;m[key]=(m[key]||0)+1}return Object.entries(m).map(([k,c])=>(c>1?c+' × ':'')+k).join(' + ')}
-function freeMore(){const T=tickets();if(!T)return 0;for(let m=T+1;m<=T+6;m++){if(cost[m]<=cost[T])return m-T}return 0}
-function chg(i,d){Q[i]=Math.max(0,(Q[i]||0)+d);$('#q'+i).textContent=Q[i];$('#m'+i).disabled=!Q[i];$('#pz'+i).classList.toggle('on',Q[i]>0);$('#tag'+i).textContent='✓ '+Q[i]+' raffle'+(Q[i]>1?'s':'');upd()}
+const C={"sheet": "https://script.google.com/macros/s/AKfycbx6KOdi4vO9xOH1YXQTIKTufasZ0qfhuSMWBxYfxxYY-Y6ZUs5J4pq9vz7enE5q04xB/exec", "pay": "https://secure.cardknox.com/vienerbikurcholim", "packs": [[1, 25], [3, 50], [7, 100], [14, 200]], "names": ["Shabbos Getaway", "MCX Fashion $1,000 Gift Card", "Canon G7X Camera", "$1,000 Cash Prize", "Two-Seater Couch", "Bugaboo Butterfly Carriage", "Kitchen Package", "Elegant Linen Set", "Toy Package", "Brunch for 6"]};const Q={},P={};let don=0;const $=s=>document.querySelector(s);const fmt=n=>'$'+Number(n).toLocaleString('en-US');
+function bankN(){return C.packs.reduce((s,[n],k)=>s+n*(P[k]||0),0)}
+function bankPrice(){return C.packs.reduce((s,[n,p],k)=>s+p*(P[k]||0),0)}
+function placed(){let s=0;for(const i in Q)s+=Q[i];return s}
+function pk(k,d){const nv=Math.max(0,(P[k]||0)+d);const newBank=bankN()-C.packs[k][0]*((P[k]||0)-nv);if(newBank<placed()){$('#err').textContent='Remove some raffles from the prizes first';return}P[k]=nv;$('#bq'+k).textContent=nv;$('#bm'+k).disabled=!nv;upd()}
+function chg(i,d){if(d>0&&placed()>=bankN()){$('#err').textContent=bankN()?'All your raffles are placed. Add a package in Step 1 for more.':'First choose how many raffles in Step 1';document.getElementById('bank').scrollIntoView({behavior:'smooth',block:'center'});return}
+ Q[i]=Math.max(0,(Q[i]||0)+d);$('#q'+i).textContent=Q[i];$('#m'+i).disabled=!Q[i];$('#pz'+i).classList.toggle('on',Q[i]>0);$('#tag'+i).textContent='✓ '+Q[i]+' raffle'+(Q[i]>1?'s':'');upd()}
 function gift(b){const a=+b.dataset.amt;const was=b.classList.contains('sel');document.querySelectorAll('.gift').forEach(x=>x.classList.remove('sel'));$('#other').value='';don=was?0:a;if(!was)b.classList.add('sel');upd()}
 function other(){document.querySelectorAll('.gift').forEach(x=>x.classList.remove('sel'));const v=parseFloat(($('#other').value||'').replace(/[^0-9.]/g,''));don=v>0?Math.round(v*100)/100:0;upd()}
 function lines(){const L=[];for(const i of Object.keys(Q).map(Number).sort((a,b)=>a-b)){if(Q[i])L.push({t:'#'+i+' '+C.names[i-1]+' – '+Q[i]+' raffle'+(Q[i]>1?'s':'')})}return L}
-function total(){return rafflePrice()+don}
-function upd(){$('#err').textContent='';const T=tickets(),P=rafflePrice(),F=freeMore();$('#tot').textContent=fmt(total());
- $('#totsub').textContent=T?T+' raffle'+(T>1?'s':'')+(don?' + gift':''):(don?'Gift':'Nothing chosen yet');
- $('#deal').hidden=!F;$('#deal').textContent=F?'Add '+F+' more raffle'+(F>1?'s':'')+' at no extra cost!':'';
- let h='';const L=lines();for(const x of L)h+='<div><span>'+x.t+'</span><span></span></div>';
- if(T)h+='<div style="font-weight:600"><span>'+T+' raffle'+(T>1?'s':'')+' ('+planText(T)+')</span><span>'+fmt(P)+'</span></div>';
+function pkText(){return C.packs.map(([n,p],k)=>P[k]?(P[k]>1?P[k]+' × ':'')+n+' for $'+p:'').filter(Boolean).join(' + ')}
+function total(){return bankPrice()+don}
+function upd(){$('#err').textContent='';const B=bankN(),Pl=placed(),L=B-Pl;
+ $('#left').innerHTML=B?('You have <b>'+B+'</b> raffle'+(B>1?'s':'')+' · '+(L?'<b>'+L+'</b> left to place':'all placed ✓')):'Choose a package above to start';
+ document.querySelectorAll('.step .plus[aria-label^="Add a raffle"]').forEach(b=>b.classList.toggle('dim',Pl>=B));
+ $('#tot').textContent=fmt(total());$('#totsub').textContent=B?(B+' raffle'+(B>1?'s':'')+(L?' · '+L+' to place':'')+(don?' + gift':'')):(don?'Gift':'Nothing chosen yet');
+ let h='';for(const x of lines())h+='<div><span>'+x.t+'</span><span></span></div>';
+ if(B)h+='<div style="font-weight:600"><span>'+B+' raffles ('+pkText()+')'+(L?' – '+L+' not placed yet':'')+'</span><span>'+fmt(bankPrice())+'</span></div>';
  if(don)h+='<div style="font-weight:600"><span>Gift</span><span>'+fmt(don)+'</span></div>';
- $('#cart').innerHTML=(T||don)?h+'<div><span>Total</span><span>'+fmt(total())+'</span></div>':'<div style="border:0;font-weight:400;color:#5B564C;justify-content:center">Choose raffles or a gift above</div>'}
-async function go(e){e.preventDefault();$('#err').textContent='';const T=tickets(),TOT=total();
- if(!TOT){$('#err').textContent='Choose raffles or a gift first';$('.prizes').scrollIntoView({behavior:'smooth',block:'start'});return}
- const L=lines();const sum=(T?T+' raffles ('+planText(T)+') = '+fmt(rafflePrice()):'')+(don?(T?'; ':'')+'Gift '+fmt(don):'');
+ $('#cart').innerHTML=(B||don)?h+'<div><span>Total</span><span>'+fmt(total())+'</span></div>':'<div style="border:0;font-weight:400;color:#5B564C;justify-content:center">Choose raffles or a gift above</div>'}
+async function go(e){e.preventDefault();$('#err').textContent='';const B=bankN(),Pl=placed(),TOT=total();
+ if(!TOT){$('#err').textContent='Choose raffles or a gift first';$('#bank').scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(Pl<B){$('#err').textContent=(B-Pl)+' raffle'+(B-Pl>1?'s':'')+' still to place on the prizes';$('#prizes').scrollIntoView({behavior:'smooth',block:'start'});return}
+ const L=lines();const sum=(B?B+' raffles ('+pkText()+') = '+fmt(bankPrice()):'')+(don?(B?'; ':'')+'Gift '+fmt(don):'');
  const d={family:'General',amount:TOT,level:sum,name:'(entered on Cardknox)',address:'',city:'',state:'',zip:'',phone:'',email:'',message:L.map(x=>x.t).join('\n')};
  const b=$('#btn');b.disabled=true;b.textContent='One moment…';
  try{await Promise.race([fetch(C.sheet,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),keepalive:true}),new Promise(r=>setTimeout(r,3500))])}catch(_){}
- let desc='Party page – '+L.map(x=>x.t).join('; ')+(don?'; Gift '+fmt(don):'');if(desc.length>240)desc=desc.slice(0,237)+'…';
+ let desc='Party page – '+(B?pkText()+': ':'')+L.map(x=>x.t).join('; ')+(don?'; Gift '+fmt(don):'');if(desc.length>240)desc=desc.slice(0,237)+'…';
  const p=new URLSearchParams();p.set('xAmount',TOT.toFixed(2));p.set('xDescription',desc);p.set('xCustom01','Viener Bikur Cholim Party – raffles & gifts');
  location.href=C.pay+'?'+p.toString()}
-if(new Date()<new Date('2027-01-01T00:00:00-05:00'))$('#free').hidden=false;
-if(new Date()>=new Date('2027-01-03T22:00:00-05:00')){$('#prizes').hidden=true;$('#closed').hidden=false;document.querySelectorAll('.prices,.hint.rh').forEach(x=>x.hidden=true)}
+if(new Date()>=new Date('2027-01-03T22:00:00-05:00')){$('#prizes').hidden=true;$('#closed').hidden=false;document.querySelectorAll('#bank,#step2,.free').forEach(x=>x.hidden=true)}
 upd();
 </script>
 </body></html>
