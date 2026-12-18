@@ -139,13 +139,16 @@ textarea{min-height:96px;resize:vertical}
 .bk-h{text-align:center;font-size:15.5px;margin-bottom:10px;color:#F3EBD6}.bk-h b{color:var(--gold)}
 .bk-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 @media(max-width:480px){.bk-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.bk{background:#fff;color:var(--navy);border-radius:3px;padding:8px 4px 10px;display:flex;flex-direction:column;align-items:center;position:relative;z-index:1}
+.bk{appearance:none;border:2px solid transparent;cursor:pointer;font-family:inherit;width:100%;background:#fff;color:var(--navy);border-radius:3px;padding:8px 4px 10px;display:flex;flex-direction:column;align-items:center;position:relative;z-index:1}
 .bk .bp{font-weight:600;font-size:14px;text-align:center;line-height:1.2}.bk .bp b{display:block;font-family:'Cormorant Garamond',serif;font-size:24px}
+.bk .bt{font-size:12.5px;color:#8A7F68;margin-top:4px}
+.bk.sel{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold)}.bk.sel .bt{color:var(--gold2);font-weight:700}
+.warn{flex:0 0 100%;display:none;background:#FFF4D6;border:2px solid #C9932E;color:#5A3D00;padding:10px 12px;margin:0 0 8px;font-size:15px;font-weight:600;text-align:center;border-radius:3px}.warn.on{display:block}
 .bk-left{text-align:center;margin-top:12px;font-size:16px;font-weight:600;color:#F3EBD6;position:relative;z-index:1}
 .bk-left b{color:var(--gold);font-size:20px}
 .bk-h2{text-align:center;color:var(--navy);font-size:15px;margin:14px 0 2px}.bk-h2 b{color:var(--gold2)}
 .step .plus.dim{opacity:.35}
-.bar{position:sticky;bottom:0;z-index:5;background:var(--navy);color:#fff;margin:0 -16px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 -2px 10px rgba(0,0,0,.15)}
+.bar{position:sticky;bottom:0;z-index:5;background:var(--navy);color:#fff;margin:0 -16px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;box-shadow:0 -2px 10px rgba(0,0,0,.15)}
 .bar .tot{font-size:13px;color:#E6D3A3;line-height:1.2}
 .bar .tot b{display:block;font-family:'Cormorant Garamond',serif;font-size:26px;color:#fff}
 .bar button{appearance:none;border:0;background:var(--gold);color:var(--navy);font:inherit;font-weight:700;padding:12px 16px;border-radius:3px;font-size:15px;white-space:nowrap;cursor:pointer}
@@ -170,7 +173,7 @@ textarea{min-height:96px;resize:vertical}
 <div class="free">Raffles can be bought here until <b>10 p.m. Sunday night, January 3</b></div>
 <div class="bank" id="bank">
 <div class="bk-h"><b>Step 1</b> · How many raffles would you like?</div>
-<div class="bk-row"><div class="bk"><div class="bp">1 raffle<b>$25</b></div><div class="step"><button type="button" aria-label="Remove a 1-raffle package" onclick="pk(0,-1)" id="bm0" disabled>−</button><span class="q" id="bq0">0</span><button type="button" class="plus" aria-label="Add a 1-raffle package" onclick="pk(0,1)">+</button></div></div><div class="bk"><div class="bp">3 raffles<b>$50</b></div><div class="step"><button type="button" aria-label="Remove a 3-raffle package" onclick="pk(1,-1)" id="bm1" disabled>−</button><span class="q" id="bq1">0</span><button type="button" class="plus" aria-label="Add a 3-raffle package" onclick="pk(1,1)">+</button></div></div><div class="bk"><div class="bp">7 raffles<b>$100</b></div><div class="step"><button type="button" aria-label="Remove a 7-raffle package" onclick="pk(2,-1)" id="bm2" disabled>−</button><span class="q" id="bq2">0</span><button type="button" class="plus" aria-label="Add a 7-raffle package" onclick="pk(2,1)">+</button></div></div><div class="bk"><div class="bp">14 raffles<b>$200</b></div><div class="step"><button type="button" aria-label="Remove a 14-raffle package" onclick="pk(3,-1)" id="bm3" disabled>−</button><span class="q" id="bq3">0</span><button type="button" class="plus" aria-label="Add a 14-raffle package" onclick="pk(3,1)">+</button></div></div></div>
+<div class="bk-row"><button type="button" class="bk" id="bk0" onclick="pk(0)"><span class="bp">1 raffle<b>$25</b></span><span class="bt">Tap to choose</span></button><button type="button" class="bk" id="bk1" onclick="pk(1)"><span class="bp">3 raffles<b>$50</b></span><span class="bt">Tap to choose</span></button><button type="button" class="bk" id="bk2" onclick="pk(2)"><span class="bp">7 raffles<b>$100</b></span><span class="bt">Tap to choose</span></button><button type="button" class="bk" id="bk3" onclick="pk(3)"><span class="bp">20 raffles<b>$200</b></span><span class="bt">Tap to choose</span></button></div>
 <div class="bk-left" id="left">Choose a package above to start</div>
 </div>
 <div class="bk-h2" id="step2"><b>Step 2</b> · Tap <b>+</b> on the prizes to place your raffles</div>
@@ -197,22 +200,22 @@ textarea{min-height:96px;resize:vertical}
 <p class="note">Next, on our secure Cardknox payment page, you’ll enter your name, address and card to complete your order.</p>
 </form>
 <div class="foot"><span class="he">תזכו למצוות</span><br>Viener Bikur Cholim · Cong. Adas Yereim Inc. · 27 Lee Ave., Brooklyn, NY</div>
-<div class="bar"><div class="tot"><b id="tot">$0</b><span id="totsub"></span><span id="err" class="berr" role="alert"></span></div><button type="button" id="btn" onclick="go(event)">Continue to payment →</button></div>
+<div class="bar"><div class="warn" id="warn" role="alert"></div><div class="tot"><b id="tot">$0</b><span id="totsub"></span><span id="err" class="berr" role="alert"></span></div><button type="button" id="btn" onclick="go(event)">Continue to payment →</button></div>
 </main>
 <script>
-const C={"sheet": "https://script.google.com/macros/s/AKfycbx6KOdi4vO9xOH1YXQTIKTufasZ0qfhuSMWBxYfxxYY-Y6ZUs5J4pq9vz7enE5q04xB/exec", "pay": "https://secure.cardknox.com/vienerbikurcholim", "packs": [[1, 25], [3, 50], [7, 100], [14, 200]], "names": ["Shabbos Getaway", "MCX Fashion $1,000 Gift Card", "Canon G7X Camera", "$1,000 Cash Prize", "Two-Seater Couch", "Bugaboo Butterfly Carriage", "Kitchen Package", "Elegant Linen Set", "Toy Package", "Brunch for 6"]};const Q={},P={};let don=0;const $=s=>document.querySelector(s);const fmt=n=>'$'+Number(n).toLocaleString('en-US');
-function bankN(){return C.packs.reduce((s,[n],k)=>s+n*(P[k]||0),0)}
-function bankPrice(){return C.packs.reduce((s,[n,p],k)=>s+p*(P[k]||0),0)}
+const C={"sheet": "https://script.google.com/macros/s/AKfycbx6KOdi4vO9xOH1YXQTIKTufasZ0qfhuSMWBxYfxxYY-Y6ZUs5J4pq9vz7enE5q04xB/exec", "pay": "https://secure.cardknox.com/vienerbikurcholim", "packs": [[1, 25], [3, 50], [7, 100], [20, 200]], "names": ["Shabbos Getaway", "MCX Fashion $1,000 Gift Card", "Canon G7X Camera", "$1,000 Cash Prize", "Two-Seater Couch", "Bugaboo Butterfly Carriage", "Kitchen Package", "Elegant Linen Set", "Toy Package", "Brunch for 6"]};const Q={};let SEL=-1,warned=false,don=0;const $=s=>document.querySelector(s);const fmt=n=>'$'+Number(n).toLocaleString('en-US');
+function bankN(){return SEL<0?0:C.packs[SEL][0]}
+function bankPrice(){return SEL<0?0:C.packs[SEL][1]}
 function placed(){let s=0;for(const i in Q)s+=Q[i];return s}
-function pk(k,d){const nv=Math.max(0,(P[k]||0)+d);const newBank=bankN()-C.packs[k][0]*((P[k]||0)-nv);if(newBank<placed()){$('#err').textContent='Remove some raffles from the prizes first';return}P[k]=nv;$('#bq'+k).textContent=nv;$('#bm'+k).disabled=!nv;upd()}
-function chg(i,d){if(d>0&&placed()>=bankN()){$('#err').textContent=bankN()?'All your raffles are placed. Add a package in Step 1 for more.':'First choose how many raffles in Step 1';document.getElementById('bank').scrollIntoView({behavior:'smooth',block:'center'});return}
+function pk(k){const nk=(SEL===k)?-1:k;const nb=nk<0?0:C.packs[nk][0];if(nb<placed()){$('#err').textContent='You placed '+placed()+' raffles – remove some from the prizes first';return}SEL=nk;document.querySelectorAll('.bk').forEach((b,i)=>{b.classList.toggle('sel',i===SEL);b.querySelector('.bt').textContent=i===SEL?'✓ Chosen':'Tap to choose'});upd()}
+function chg(i,d){if(d>0&&placed()>=bankN()){$('#err').textContent=bankN()?'All your raffles are placed. Choose a bigger package in Step 1 for more.':'First choose how many raffles in Step 1';document.getElementById('bank').scrollIntoView({behavior:'smooth',block:'center'});return}
  Q[i]=Math.max(0,(Q[i]||0)+d);$('#q'+i).textContent=Q[i];$('#m'+i).disabled=!Q[i];$('#pz'+i).classList.toggle('on',Q[i]>0);$('#tag'+i).textContent='✓ '+Q[i]+' raffle'+(Q[i]>1?'s':'');upd()}
 function gift(b){const a=+b.dataset.amt;const was=b.classList.contains('sel');document.querySelectorAll('.gift').forEach(x=>x.classList.remove('sel'));$('#other').value='';don=was?0:a;if(!was)b.classList.add('sel');upd()}
 function other(){document.querySelectorAll('.gift').forEach(x=>x.classList.remove('sel'));const v=parseFloat(($('#other').value||'').replace(/[^0-9.]/g,''));don=v>0?Math.round(v*100)/100:0;upd()}
 function lines(){const L=[];for(const i of Object.keys(Q).map(Number).sort((a,b)=>a-b)){if(Q[i])L.push({t:'#'+i+' '+C.names[i-1]+' – '+Q[i]+' raffle'+(Q[i]>1?'s':'')})}return L}
-function pkText(){return C.packs.map(([n,p],k)=>P[k]?(P[k]>1?P[k]+' × ':'')+n+' for $'+p:'').filter(Boolean).join(' + ')}
+function pkText(){return SEL<0?'':C.packs[SEL][0]+' for $'+C.packs[SEL][1]}
 function total(){return bankPrice()+don}
-function upd(){$('#err').textContent='';const B=bankN(),Pl=placed(),L=B-Pl;
+function upd(){$('#err').textContent='';warned=false;$('#warn').classList.remove('on');$('#btn').textContent='Continue to payment →';const B=bankN(),Pl=placed(),L=B-Pl;
  $('#left').innerHTML=B?('You have <b>'+B+'</b> raffle'+(B>1?'s':'')+' · '+(L?'<b>'+L+'</b> left to place':'all placed ✓')):'Choose a package above to start';
  document.querySelectorAll('.step .plus[aria-label^="Add a raffle"]').forEach(b=>b.classList.toggle('dim',Pl>=B));
  $('#tot').textContent=fmt(total());$('#totsub').textContent=B?(B+' raffle'+(B>1?'s':'')+(L?' · '+L+' to place':'')+(don?' + gift':'')):(don?'Gift':'Nothing chosen yet');
@@ -222,12 +225,12 @@ function upd(){$('#err').textContent='';const B=bankN(),Pl=placed(),L=B-Pl;
  $('#cart').innerHTML=(B||don)?h+'<div><span>Total</span><span>'+fmt(total())+'</span></div>':'<div style="border:0;font-weight:400;color:#5B564C;justify-content:center">Choose raffles or a gift above</div>'}
 async function go(e){e.preventDefault();$('#err').textContent='';const B=bankN(),Pl=placed(),TOT=total();
  if(!TOT){$('#err').textContent='Choose raffles or a gift first';$('#bank').scrollIntoView({behavior:'smooth',block:'center'});return}
- if(Pl<B){$('#err').textContent=(B-Pl)+' raffle'+(B-Pl>1?'s':'')+' still to place on the prizes';$('#prizes').scrollIntoView({behavior:'smooth',block:'start'});return}
- const L=lines();const sum=(B?B+' raffles ('+pkText()+') = '+fmt(bankPrice()):'')+(don?(B?'; ':'')+'Gift '+fmt(don):'');
+ if(Pl<B&&!warned){warned=true;const w=$('#warn');w.innerHTML='⚠ Please note: you have <b>'+(B-Pl)+'</b> raffle'+(B-Pl>1?'s':'')+' not placed on any prize.<br>Tap + on the prizes to place them, or tap the button again to pay anyway.';w.classList.add('on');$('#btn').textContent='Pay anyway →';return}
+ const L=lines();const un=B-Pl;const sum=(B?B+' raffles ('+pkText()+') = '+fmt(bankPrice())+(un?' – '+un+' NOT PLACED':''):'')+(don?(B?'; ':'')+'Gift '+fmt(don):'');
  const d={family:'General',amount:TOT,level:sum,name:'(entered on Cardknox)',address:'',city:'',state:'',zip:'',phone:'',email:'',message:L.map(x=>x.t).join('\n')};
  const b=$('#btn');b.disabled=true;b.textContent='One moment…';
  try{await Promise.race([fetch(C.sheet,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),keepalive:true}),new Promise(r=>setTimeout(r,3500))])}catch(_){}
- let desc='Party page – '+(B?pkText()+': ':'')+L.map(x=>x.t).join('; ')+(don?'; Gift '+fmt(don):'');if(desc.length>240)desc=desc.slice(0,237)+'…';
+ let desc='Party page – '+(B?pkText()+': ':'')+L.map(x=>x.t).join('; ')+(un?'; '+un+' not placed':'')+(don?'; Gift '+fmt(don):'');if(desc.length>240)desc=desc.slice(0,237)+'…';
  const p=new URLSearchParams();p.set('xAmount',TOT.toFixed(2));p.set('xDescription',desc);p.set('xCustom01','Viener Bikur Cholim Party – raffles & gifts');
  location.href=C.pay+'?'+p.toString()}
 if(new Date()>=new Date('2027-01-03T22:00:00-05:00')){$('#prizes').hidden=true;$('#closed').hidden=false;document.querySelectorAll('#bank,#step2,.free').forEach(x=>x.hidden=true)}
